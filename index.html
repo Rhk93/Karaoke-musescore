@@ -38,6 +38,8 @@ button,select,input{font:inherit;color:inherit}
 #prevBody .s{background:none;-webkit-text-fill-color:var(--fg)}
 #prevBody .x{opacity:1;color:#fff;background:#d62828;border-radius:8px;padding:0 .2em}
 #prevBody .w.m .s{-webkit-text-fill-color:#111}#prevBody .w.m{background:#ffb703;border-radius:8px;padding:0 .2em}
+#welcome .btn.del,#panel .btn.del{font-size:14px;padding:4px 10px;margin:2px 0 2px 6px;background:rgba(0,0,0,.25)}
+#fileList{font-size:15px;line-height:2}
 #chk{margin-top:8px;font-size:14px;line-height:1.45}
 #chk .bad{color:var(--acc);font-weight:700}
 .s{background-image:linear-gradient(90deg,var(--hl) var(--p,0%),var(--fg) var(--p,0%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--fg)}
@@ -133,6 +135,9 @@ body.home #stage,body.home #count,body.home #title,body.home #prog{visibility:hi
 
 <div id="panel">
   <div class="row" style="justify-content:space-between"><h2>⚙️ Impostazioni</h2><button class="btn" id="closeP">✕</button></div>
+
+  <label>File caricati</label>
+  <div id="fileList"></div>
 
   <label>Cosa illuminare</label>
   <div class="seg" id="mode"><button data-v="syl">Sillaba</button><button data-v="word">Parola</button><button data-v="line">Rigo</button></div>
@@ -360,8 +365,12 @@ function buildSong(M){
   words.forEach(w=>{w.t0=syls[w.s0].t0;w.t1=syls[w.s1].t1;w.n=syls.slice(w.s0,w.s1+1).map(s=>norm(s.raw)).join('');w.oi=syls[w.s0].oi;w.line=null});
   // righe
   let layout=null,check=null;
-  if(userText.trim()){const r=applyText(words,syls,userText);layout=r.layout;check=r.check}
-  else {
+  if(userText.trim()){
+    const r=applyText(words,syls,userText), found=words.length-r.check.missing.length;
+    if(words.length&&found/words.length>=.6){layout=r.layout;check=r.check}
+    else{check={fallback:true,missing:r.check.missing,extra:r.check.extra};syls.forEach(s=>s.text=s.raw.replace(/‿/g,' '))}
+  }
+  if(!layout){
     const hasBrk=M.meas.some(m=>m.brk); let line=0,cnt=0;
     words.forEach((w,i)=>{
       if(i){
@@ -654,6 +663,7 @@ function checkHtml(){
   if(!song)return'';
   if(!song.check)return'ℹ️ Nessun testo importato: le righe sono create automaticamente dalla partitura.';
   const c=song.check;
+  if(c.fallback)return'<span class="bad">❌ Non riesco a collegare il testo del PDF alla partitura (troppe parole diverse).</span><br>Uso il testo della <b>partitura</b>. Controlla che il PDF sia della stessa canzone.';
   if(!c.missing.length&&!c.extra.length)return'✅ Il testo è <b>uguale</b> a quello della partitura.';
   let h='<span class="bad">⚠️ Il testo non è identico alla partitura.</span>';
   if(c.missing.length)h+='<br>🟧 In partitura ma non nel testo ('+c.missing.length+'): <b>'+c.missing.map(esc).join(', ')+'</b>';
@@ -671,7 +681,7 @@ document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();for(const f of e.dataTransfer.files){if(/\.msc[zx]$/i.test(f.name))loadScoreFile(f);else if(/^audio\//.test(f.type)||/\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|webm)$/i.test(f.name))loadAudioFile(f);else if(/\.txt$/i.test(f.name))f.text().then(t=>{$('txt').value=t;applyUserText()})}});
 
 function applyUserText(){userText=$('txt').value;if(!userText.trim())tName='';
-  if(model){rebuild(false);if(userText.trim()){const c=song.check;toast(c&&(c.missing.length||c.extra.length)?'⚠️ Testo importato: ci sono differenze con la partitura (👁 Vedi testo)':'✅ Testo importato: uguale alla partitura')}}
+  if(model){rebuild(false);if(userText.trim()){const c=song.check;toast(c&&c.fallback?'❌ Il testo del PDF non corrisponde: uso il testo della partitura':c&&(c.missing.length||c.extra.length)?'⚠️ Testo importato: ci sono differenze con la partitura (👁 Vedi testo)':'✅ Testo importato: uguale alla partitura')}}
   else if(userText.trim())toast('✔ Testo caricato: ora carica la partitura');
   $('chk').innerHTML=checkHtml();welcomeUI()}
 $('txtApply').onclick=applyUserText;
@@ -682,12 +692,26 @@ function goHome(){pause();$('welcome').style.display='flex';document.body.classL
 function goSong(){$('welcome').style.display='none';document.body.classList.remove('home');setTimeout(center,0)}
 $('home').onclick=goHome;
 function welcomeUI(){
-  $('wst').innerHTML=(song?'✅ Partitura: <b>'+esc(song.title||fileName)+'</b>':'⬜ Partitura non caricata')+'<br>'+
-    (hasAudio?'✅ Base: <b>'+esc(aName)+'</b>':'⬜ Base non caricata (si può usare il suono della partitura)')+'<br>'+
-    (userText.trim()?(song&&song.check&&(song.check.missing.length||song.check.extra.length)?'⚠️ Testo: <b>'+esc(tName||'incollato')+'</b> — differenze con la partitura <button class="btn" data-act="prev" style="font-size:14px;padding:4px 10px">👁 Vedi</button>':'✅ Testo: <b>'+esc(tName||'incollato')+'</b>'+(song?' — uguale alla partitura':'')):'⬜ Testo PDF non caricato (facoltativo)');
+  const del=k=>' <button class="btn del" data-del="'+k+'">🗑 Elimina</button>', c=song&&song.check;
+  $('wst').innerHTML=
+    (model?'✅ Partitura: <b>'+esc((song&&song.title)||fileName)+'</b>'+del('score'):'⬜ Partitura non caricata')+'<br>'+
+    (hasAudio?'✅ Base: <b>'+esc(aName)+'</b>'+del('audio'):'⬜ Base non caricata (si può usare il suono della partitura)')+'<br>'+
+    (userText.trim()?(c&&c.fallback?'❌ Testo: <b>'+esc(tName||'incollato')+'</b> — non corrisponde, uso la partitura':
+      c&&(c.missing.length||c.extra.length)?'⚠️ Testo: <b>'+esc(tName||'incollato')+'</b> — alcune differenze':
+      '✅ Testo: <b>'+esc(tName||'incollato')+'</b>'+(song?' — uguale alla partitura':''))+
+      (song?' <button class="btn del" data-act="prev">👁 Vedi</button>':'')+del('text'):'⬜ Testo PDF non caricato (facoltativo)');
   $('go').disabled=!song; $('back').style.display='none';
   [...$('src').children].forEach(b=>b.disabled=b.dataset.v==='base'&&!hasAudio);
+  const f=$('fileList'); if(f) f.innerHTML=$('wst').innerHTML;
 }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]'); if(!b) return; e.stopPropagation();
+  const k=b.dataset.del; pause();
+  if(k==='score'){model=null;song=null;fileName='';render();$('prog').style.width='0';$('title').textContent='';if(!document.body.classList.contains('home'))goHome();toast('🗑 Partitura eliminata')}
+  else if(k==='audio'){audioBuf=null;hasAudio=false;aName='';aPos=0;src='base';if(song)seek(0);toast('🗑 Base eliminata')}
+  else if(k==='text'){$('txt').value='';userText='';tName='';if(model)rebuild(false);$('chk').innerHTML='';toast('🗑 Testo eliminato')}
+  syncUI();showFiles();welcomeUI();
+},true);
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
 function setSrc(v){if(v==='base'&&!hasAudio)return toast('Carica prima la base 🎵');const wasP=playing,t=song?getTime():0;pause();src=v;if(song){seek(t);if(wasP)play()}syncUI();showFiles()}
 $('src').onclick=$('src2').onclick=e=>{const b=e.target.closest('button');if(b)setSrc(b.dataset.v)};
