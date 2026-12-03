@@ -38,14 +38,22 @@ button,select,input{font:inherit;color:inherit}
 body{--chord:#ffffff}
 body.t-natale{--chord:#ffe9a8}body.t-oceano{--chord:#fff3b0}body.t-chiaro{--chord:#1b6e3a}
 .sy{position:relative;display:inline-block}
-.ch{position:absolute;left:0;bottom:88%;font-size:.5em;font-weight:900;white-space:nowrap;color:var(--chord);-webkit-text-fill-color:var(--chord);opacity:.75;letter-spacing:.02em;transition:transform .15s,opacity .15s}
+.pl{position:absolute;left:4%;right:4%;bottom:.06em;height:.62em;pointer-events:none}
+.pl i{position:absolute;height:.14em;margin-top:-.07em;border-radius:.1em;background:var(--fg);opacity:.55;transition:background .15s,opacity .15s,box-shadow .15s}
+.s.done~.pl i{background:var(--done);opacity:.9}
+.s.on~.pl i{background:var(--hl);opacity:1}
+.sy.act .pl i{background:var(--hl);opacity:1;box-shadow:0 0 .25em var(--hl)}
+body.withpl .sy{padding-bottom:.78em}
+.ch{position:absolute;left:0;top:0;line-height:1.1;font-size:.5em;font-weight:900;white-space:nowrap;color:var(--chord);-webkit-text-fill-color:var(--chord);opacity:.75;letter-spacing:.02em;transition:transform .15s,opacity .15s}
 .ch.on{opacity:1;transform:scale(1.18);transform-origin:left bottom;text-shadow:0 0 12px rgba(0,0,0,.35)}
-body.withch .line{padding-top:.62em}
+body.withch .sy{padding-top:.62em}
+body.withch .line,body.withpl .line{padding:.22em 0;line-height:1.08}
+body.withch .w,body.withpl .w,body.withch .tok,body.withpl .tok{vertical-align:top}
+body.withch .tok.plain{padding-top:.62em}
 #prevBody .s{background:none;-webkit-text-fill-color:var(--fg)}
 #prevBody .x{opacity:1;color:#fff;background:#d62828;border-radius:8px;padding:0 .2em}
 #prevBody .w.m .s{-webkit-text-fill-color:#111}#prevBody .w.m{background:#ffb703;border-radius:8px;padding:0 .2em}
-#welcome .btn.del,#panel .btn.del{font-size:14px;padding:4px 10px;margin:2px 0 2px 6px;background:rgba(0,0,0,.25)}
-#fileList{font-size:15px;line-height:2}
+
 #chk{margin-top:8px;font-size:14px;line-height:1.45}
 #chk .bad{color:var(--acc);font-weight:700}
 .s{background-image:linear-gradient(90deg,var(--hl) var(--p,0%),var(--fg) var(--p,0%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--fg)}
@@ -79,7 +87,7 @@ body.hide #bar{transform:translateY(110%)}
 #welcome{position:fixed;inset:0;display:flex;z-index:8;padding:95px 20px 175px;overflow:auto}
 #welcome .box{margin:auto}
 #welcome .box{max-width:640px;text-align:center}
-#welcome h1{font-size:clamp(28px,5vw,46px);margin:0 0 6px}
+#welcome h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px}
 #welcome h1 span{color:var(--hl)}
 #welcome p{font-size:18px;line-height:1.5;opacity:.85}
 #welcome .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
@@ -90,11 +98,37 @@ body.hide #bar{transform:translateY(110%)}
 #title{position:fixed;top:10px;left:14px;font-size:16px;opacity:.55;z-index:4;pointer-events:none}
 .copy{margin-top:26px;font-size:12px;opacity:.55;text-align:center}
 body.home #stage,body.home #count,body.home #title,body.home #prog{visibility:hidden}
-#wst{margin-top:14px;font-size:17px;line-height:1.7}
-.srcsel{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;font-size:18px}
-.srcsel .seg{min-width:300px;background:rgba(0,0,0,.18)}
+
+
+#welcome p{margin:4px 0}
 #welcome .btn.go{background:#2ecc71;color:#fff;font-size:26px;font-weight:900;padding:16px 46px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 #welcome .btn.go:disabled{opacity:.4}
+.step{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.2);border-radius:16px;padding:10px 12px;margin:8px 0;text-align:left}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--hl);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step.ok .n{background:#2ecc71;color:#fff}
+.step .tx{flex:1;min-width:0}.step .tx b{display:block;font-size:17px}.step .tx span{display:block;font-size:14px;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+.step .btn{font-size:15px!important;padding:8px 12px!important;flex:none}
+.step .btn.ld{background:var(--hl);color:#111;font-weight:700}
+.step.ok .btn.ld{background:rgba(255,255,255,.18);color:inherit;font-weight:400}
+.step .btn.del{background:rgba(0,0,0,.25)}
+#welcome .box{width:min(640px,100%)}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.opt{display:flex;flex-direction:column;gap:5px;align-items:center;font-size:14px}
+.opt .seg{background:rgba(0,0,0,.2)}.opt .seg button{padding:8px 14px;font-size:15px}
+#welcome .btns.small .btn{font-size:15px;padding:9px 14px}
+#panel details{background:rgba(0,0,0,.15);border-radius:14px;padding:0 12px 12px;margin:10px 0}
+#panel summary{font-size:18px;font-weight:800;padding:12px 0 4px;cursor:pointer;list-style:none}
+#panel summary::-webkit-details-marker{display:none}
+#panel summary::after{content:' ▾';opacity:.6}
+#panel details:not([open]) summary{padding-bottom:0}
+#panel label{margin:12px 0 6px!important}
+#panel #fileList .step{background:rgba(0,0,0,.18)}
+#fileList .step{gap:7px;padding:8px}#fileList .step .n{width:26px;height:26px;font-size:13px}
+#fileList .tx b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fileList .tx b i{display:none}#fileList .tx span{font-size:13px;white-space:nowrap}
+#fileList .step .btn{font-size:13px!important;padding:6px 9px!important}
+#welcome h1.ttl{margin:0 0 16px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+#welcome .ttl .t1{font-size:clamp(40px,7vw,76px);font-weight:900;letter-spacing:.06em;color:#fff;-webkit-text-stroke:2px rgba(0,0,0,.15);text-shadow:0 5px 0 rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.35)}
+#welcome .ttl .t2{font-size:clamp(24px,4vw,40px);font-weight:900;color:#111;background:var(--hl);padding:.08em .6em .14em;border-radius:999px;box-shadow:0 5px 0 rgba(0,0,0,.25);transform:rotate(-2deg)}
 #files{font-size:13px;opacity:.75;width:100%;text-align:center;display:none}
 </style>
 </head>
@@ -106,22 +140,17 @@ body.home #stage,body.home #count,body.home #title,body.home #prog{visibility:hi
 <div id="prog"></div>
 
 <div id="welcome"><div class="box">
-  <h1>🎤 Karaoke <span>in Classe</span></h1>
-  <p>Carica la partitura <b>MuseScore</b> (.mscz) e la <b>base</b>: il testo si illumina mentre si canta.</p>
-  <div class="btns">
-    <button class="btn big" data-act="score">📂 1. Carica partitura</button>
-    <button class="btn big" data-act="audio">🎵 2. Carica base</button>
-    <button class="btn" data-act="text">📄 3. Testo PDF (facoltativo)</button>
+  <h1 class="ttl"><span class="t1">KARAOKE</span><span class="t2">in Classe</span></h1>
+  <div id="steps"></div>
+  <div class="opts">
+    <div class="opt"><b>🔊 Suono</b><div class="seg" id="src"><button data-v="base">🎵 Base</button><button data-v="midi">🎹 Partitura</button></div></div>
+    <div class="opt"><b>📈 Linea melodia</b><div class="seg" id="pls"><button data-v="1">Sì</button><button data-v="0">No</button></div></div>
+    <div class="opt"><b>🎸 Accordi</b><div class="seg" id="chs"><button data-v="1">Sì</button><button data-v="0">No</button></div></div>
   </div>
-  <div id="wst"></div>
-  <div class="srcsel"><b>🎸 Accordi:</b><div class="seg" id="chs"><button data-v="1">Sì</button><button data-v="0">No</button></div></div>
-  <div class="srcsel"><b>Suono:</b><div class="seg" id="src"><button data-v="base">🎵 Base</button><button data-v="midi">🎹 Partitura (MIDI)</button></div></div>
-  <div class="btns">
-    <button class="btn go" id="go" disabled>▶ INIZIA</button>
-  </div>
-  <div class="btns">
-    <button class="btn" data-act="demo" style="font-size:15px;padding:9px 14px">✨ Prova l'esempio</button>
+  <div class="btns"><button class="btn go" id="go" disabled>▶ INIZIA</button></div>
+  <div class="btns small">
     <button class="btn big" id="back" style="display:none">↩ Torna al brano</button>
+    <button class="btn" data-act="demo">✨ Prova l'esempio</button>
   </div>
   <div class="copy">Copyright © Ignazio Paolicelli</div>
 </div></div>
@@ -143,50 +172,48 @@ body.home #stage,body.home #count,body.home #title,body.home #prog{visibility:hi
 <div id="panel">
   <div class="row" style="justify-content:space-between"><h2>⚙️ Impostazioni</h2><button class="btn" id="closeP">✕</button></div>
 
-  <label>File caricati</label>
-  <div id="fileList"></div>
+  <details open><summary>📁 File</summary>
+    <div id="fileList"></div>
+  </details>
 
-  <label>🎸 Accordi</label>
-  <div class="seg" id="chs2"><button data-v="1">Mostra accordi</button><button data-v="0">Solo testo</button></div>
-  <div class="seg" id="cnm" style="margin-top:6px"><button data-v="it">Do Re Mi</button><button data-v="en">C D E</button></div>
-  <small>Gli accordi sono quelli scritti nella partitura (sigle sopra il pentagramma).</small>
+  <details open><summary>👀 Schermo</summary>
+    <label>Cosa illuminare</label>
+    <div class="seg" id="mode"><button data-v="syl">Sillaba</button><button data-v="word">Parola</button><button data-v="line">Rigo</button></div>
+    <label>Grandezza del testo</label>
+    <div class="row"><input type="range" id="fsz" min="28" max="140" step="2"><span class="val" id="fszV"></span></div>
+    <label>Colori</label>
+    <div class="seg" id="theme"><button data-v="natale">🎄 Natale</button><button data-v="oceano">🌊 Oceano</button><button data-v="">Blu</button><button data-v="chiaro">Chiaro</button><button data-v="gesso">Lavagna</button><button data-v="notte">Neon</button></div>
+    <label>📈 Linea della melodia</label>
+    <div class="seg" id="pls2"><button data-v="1">Mostra</button><button data-v="0">Nascondi</button></div>
+    <label>🎸 Accordi</label>
+    <div class="seg" id="chs2"><button data-v="1">Mostra</button><button data-v="0">Nascondi</button></div>
+    <div class="seg" id="cnm" style="margin-top:6px"><button data-v="it">Do Re Mi</button><button data-v="en">C D E</button></div>
+  </details>
 
-  <label>Cosa illuminare</label>
-  <div class="seg" id="mode"><button data-v="syl">Sillaba</button><button data-v="word">Parola</button><button data-v="line">Rigo</button></div>
+  <details><summary>🔊 Suono</summary>
+    <label>Cosa suonare</label>
+    <div class="seg" id="src2"><button data-v="base">🎵 Base</button><button data-v="midi">🎹 Partitura</button></div>
+    <label>Velocità</label>
+    <div class="row"><input type="range" id="spd" min="50" max="125" step="5"><span class="val" id="spdV"></span></div>
+    <label>Sincronia con la base</label>
+    <div class="row"><button class="btn" id="offM">−0,1</button><input type="range" id="off" min="-5" max="30" step="0.05"><button class="btn" id="offP">+0,1</button><span class="val" id="offV"></span></div>
+    <small>Più semplice: durante la base premi <b>👆 Attacco</b> quando inizia il canto.</small>
+    <label>Suono della partitura</label>
+    <div class="seg" id="acc"><button data-v="1">Melodia + accompagnamento</button><button data-v="0">Solo melodia</button></div>
+    <label>Ritornelli</label>
+    <div class="seg" id="rep"><button data-v="1">Esegui</button><button data-v="0">Ignora</button></div>
+  </details>
 
-  <label>Grandezza del testo</label>
-  <div class="row"><input type="range" id="fsz" min="28" max="140" step="2"><span class="val" id="fszV"></span></div>
+  <details><summary>📄 Testo</summary>
+    <div id="chk"></div>
+    <textarea id="txt" placeholder="Incolla qui il testo, un rigo per riga, come sul foglio dei bambini."></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn" id="txtApply">✔ Applica</button><button class="btn" data-act="text">📄 Importa PDF</button><button class="btn" data-act="prev">👁 Vedi</button><button class="btn" id="txtClear">🗑 Cancella</button></div>
+    <small>Vuoto = l'app va a capo da sola.</small>
+  </details>
 
-  <label>Colori</label>
-  <div class="seg" id="theme"><button data-v="natale">🎄 Natale</button><button data-v="oceano">🌊 Oceano</button><button data-v="">Blu</button><button data-v="chiaro">Chiaro</button><button data-v="gesso">Lavagna</button><button data-v="notte">Neon</button></div>
-
-  <label>Sincronia con la base</label>
-  <div class="row"><button class="btn" id="offM">−0,1</button><input type="range" id="off" min="-5" max="30" step="0.05"><button class="btn" id="offP">+0,1</button><span class="val" id="offV"></span></div>
-  <small>Secondi che passano nella base prima dell'inizio della partitura (es. un'introduzione). Più veloce: premi <b>👆 Attacco</b> nel momento esatto in cui si deve cantare la prima sillaba.</small>
-
-  <label>Suono</label>
-  <div class="seg" id="src2"><button data-v="base">🎵 Base</button><button data-v="midi">🎹 Partitura (MIDI)</button></div>
-  <small>"Base" usa il file audio caricato; "Partitura" suona le note del file MuseScore.</small>
-
-  <label>Velocità</label>
-  <div class="row"><input type="range" id="spd" min="50" max="125" step="5"><span class="val" id="spdV"></span></div>
-  <small>Utile per le prove: rallenta base e testo insieme.</small>
-
-  <label>Ritornelli</label>
-  <div class="seg" id="rep"><button data-v="1">Esegui i ritornelli</button><button data-v="0">Ignora</button></div>
-  <small>Con i ritornelli, la 2ª volta usa la 2ª strofa del testo (se c'è).</small>
-
-  <label>Senza base: suona la partitura</label>
-  <div class="seg" id="acc"><button data-v="1">Melodia + accompagnamento</button><button data-v="0">Solo melodia</button></div>
-
-  <label>Testo con gli "a capo" (facoltativo)</label>
-  <textarea id="txt" placeholder="Incolla qui il testo della canzone, un rigo per riga, come sul foglio dei bambini. Le parole devono essere le stesse della partitura."></textarea>
-  <div class="row" style="margin-top:6px"><button class="btn" id="txtApply">✔ Applica testo</button><button class="btn" data-act="text">📄 Importa PDF / .txt</button><button class="btn" data-act="prev">👁 Vedi testo</button><button class="btn" id="txtClear">Cancella</button></div>
-  <div id="chk"></div>
-  <small>Se lo lasci vuoto, l'app va a capo da sola (seguendo gli a capo della partitura o le pause).</small>
-
-  <label>Tasti rapidi</label>
-  <small>Spazio = play/pausa · ← → = indietro/avanti 5 s · F = schermo intero · Tocca una parola per ripartire da lì.</small>
+  <details><summary>❓ Aiuto</summary>
+    <small>Spazio = play/pausa · ← → = indietro/avanti 5 s · F = schermo intero · Tocca una parola per ripartire da lì.</small>
+  </details>
   <div class="copy">Copyright © Ignazio Paolicelli</div>
 </div>
 
@@ -204,7 +231,7 @@ const $=id=>document.getElementById(id);
 const audio=$('audio');
 
 /* ---------- impostazioni ---------- */
-const S=Object.assign({mode:'syl',fs:64,theme:'natale',speed:100,rep:'1',acc:'1',ch:'0',cn:'it'},load('kc_set',{}));
+const S=Object.assign({mode:'syl',fs:64,theme:'natale',speed:100,rep:'1',acc:'1',ch:'0',cn:'it',pl:'1'},load('kc_set',{}));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function saveS(){save('kc_set',S)}
@@ -366,8 +393,9 @@ function buildSong(M){
       const t0=toSec(o.pt+e.rel),t1=toSec(o.pt+e.rel+e.d);
       if(!e.notes){cur=null;return}
       const l=e.ly.find(x=>x.no===o.pass-1)||e.ly.find(x=>x.no===0);
-      if(l){cur={t0,t1,raw:l.text,syl:l.syl,oi};syls.push(cur)}
-      else if(cur) cur.t1=t1;
+      const pm=Math.max(0,...e.notes.map(n=>n.p||0));
+      if(l){cur={t0,t1,raw:l.text,syl:l.syl,oi,pn:[{p:pm,t0,t1}]};syls.push(cur)}
+      else if(cur){cur.t1=t1;cur.pn.push({p:pm,t0,t1})}
     })});
   }
   // parole
@@ -417,6 +445,9 @@ function buildSong(M){
     }));
   });
   notes.sort((a,b)=>a.t0-b.t0);
+  // estensione della melodia (per la linea che sale e scende)
+  let pmin=200,pmax=0;syls.forEach(s=>s.pn.forEach(n=>{if(n.p>0){pmin=Math.min(pmin,n.p);pmax=Math.max(pmax,n.p)}}));
+  if(pmax<pmin){pmin=60;pmax=72} if(pmax-pmin<6){const c=(pmin+pmax)/2;pmin=c-3;pmax=c+3}
   // accordi
   const hBy={},chords=[];M.harm.forEach(h=>(hBy[h.mi]||(hBy[h.mi]=[])).push(h));
   order.forEach(o=>(hBy[o.mi]||[]).forEach(h=>{const t=toSec(o.pt+h.rel);if(!chords.some(c=>Math.abs(c.t-t)<.01))chords.push({t,h})}));
@@ -427,7 +458,7 @@ function buildSong(M){
     if(k<0)k=0; else if(c.t>=syls[k].t1-.02&&syls[k+1])k=k+1;
     c.k=k;(syls[k].ch||(syls[k].ch=[])).push(c);
   });
-  return {title:M.title,syls,words,notes,dur:toSec(total),layout,check,chords};
+  return {title:M.title,syls,words,notes,dur:toSec(total),layout,check,chords,pr:[pmin,pmax]};
 }
 
 function applyText(words,syls,text){
@@ -491,9 +522,10 @@ function chName(h){
   if(h.r===null)return h.nm||'N.C.';
   return tpcName(h.r)+h.nm+(h.b!==null?'/'+tpcName(h.b):'');
 }
-let chEls=[],lastCh=-2;
+let chEls=[],lastCh=-2,lastAct=null;
 function render(){
   const box=$('lines'); box.innerHTML=''; els=[];wordEls=[];lineEls=[];chEls=[];lastCh=-2;
+  document.body.classList.toggle('withpl',S.pl==='1'&&!!song);
   document.body.classList.toggle('withch',S.ch==='1'&&!!song&&song.chords.length>0);
   if(!song) return;
   buildLines(box,song,true);
@@ -512,7 +544,10 @@ function buildLines(box,sg,live){
         for(let i=w.s0;i<=w.s1;i++){
           const sy=sg.syls[i], box=document.createElement('span'); box.className='sy';
           if(S.ch==='1'&&sy.ch){const ce=document.createElement('span');ce.className='ch';ce.textContent=sy.ch.map(c=>chName(c.h)).join(' ');box.appendChild(ce);if(live)sy.ch.forEach(c=>chEls.push([c,ce]))}
-          const se=document.createElement('span');se.className='s';se.textContent=sy.text;box.appendChild(se);we.appendChild(box);if(live)els[i]=se}
+          const se=document.createElement('span');se.className='s';se.textContent=sy.text;box.appendChild(se);
+          if(S.pl==='1'&&sy.pn){const pl=document.createElement('span');pl.className='pl';const d=Math.max(.01,sy.t1-sy.t0),[a,b]=sg.pr;
+            sy.pn.forEach(n=>{if(!(n.p>0))return;const g=document.createElement('i');g.style.left=((n.t0-sy.t0)/d*100)+'%';g.style.width=Math.max(8,(n.t1-n.t0)/d*100-3)+'%';g.style.top=((1-(n.p-a)/(b-a))*100)+'%';pl.appendChild(g)});box.appendChild(pl)}
+          we.appendChild(box);if(live)els[i]=se}
         tk.appendChild(we); if(live)wordEls[wi]=we;
       });
       ld.appendChild(tk);
@@ -558,6 +593,8 @@ function update(force){
       lastLine=line; center();
     }
   }
+  const actEl=k>=0&&active?els[k].parentNode:null;
+  if(actEl!==lastAct){if(lastAct)lastAct.classList.remove('act');if(actEl)actEl.classList.add('act');lastAct=actEl}
   if(S.mode==='syl'&&k>=0&&active){const s=sy[k];els[k].style.setProperty('--p',Math.min(100,(t-s.t0)/Math.max(.05,s.t1-s.t0)*100)+'%')}
   if(chEls.length){let c=-1;for(let i=0;i<chEls.length;i++){if(chEls[i][0].t<=t+.02)c=i;else break}
     if(c!==lastCh){chEls.forEach(([,e])=>e.classList.remove('on'));if(c>=0)chEls[c][1].classList.add('on');lastCh=c}}
@@ -735,18 +772,18 @@ function goHome(){pause();$('welcome').style.display='flex';document.body.classL
 function goSong(){$('welcome').style.display='none';document.body.classList.remove('home');setTimeout(center,0)}
 $('home').onclick=goHome;
 function welcomeUI(){
-  const del=k=>' <button class="btn del" data-del="'+k+'">🗑 Elimina</button>', c=song&&song.check;
-  $('wst').innerHTML=
-    (model?'✅ Partitura: <b>'+esc((song&&song.title)||fileName)+'</b>'+del('score'):'⬜ Partitura non caricata')+'<br>'+
-    (hasAudio?'✅ Base: <b>'+esc(aName)+'</b>'+del('audio'):'⬜ Base non caricata (si può usare il suono della partitura)')+'<br>'+
-    (userText.trim()?(c&&c.fallback?'❌ Testo: <b>'+esc(tName||'incollato')+'</b> — non corrisponde, uso la partitura':
-      c&&(c.missing.length||c.extra.length)?'⚠️ Testo: <b>'+esc(tName||'incollato')+'</b> — alcune differenze':
-      '✅ Testo: <b>'+esc(tName||'incollato')+'</b>'+(song?' — uguale alla partitura':''))+
-      (song?' <button class="btn del" data-act="prev">👁 Vedi</button>':'')+del('text'):'⬜ Testo PDF non caricato (facoltativo)');
-  if(song)$('wst').innerHTML+='<br>'+(song.chords.length?'🎸 Accordi in partitura: <b>'+song.chords.length+'</b>':'🎸 Nessun accordo nella partitura');
+  const c=song&&song.check, t=userText.trim();
+  const step=(n,ok,title,info,load,del,extra)=>`<div class="step${ok?' ok':''}"><div class="n">${ok?'✓':n}</div><div class="tx"><b>${title}</b><span>${info}</span></div>${extra||''}${ok&&del?`<button class="btn del" data-del="${del}" title="Elimina">🗑</button>`:''}<button class="btn ld" data-act="${load}">${ok?'Cambia':'Carica'}</button></div>`;
+  const h=
+    step(1,!!model,'📂 Partitura MuseScore',model?esc((song&&song.title)||fileName)+(song?' · 🎸 '+song.chords.length+' accordi':''):'File .mscz con note e testo','score','score')+
+    step(2,hasAudio,'🎵 Base musicale',hasAudio?esc(aName):'MP3, WAV… (se manca, suona la partitura)','audio','audio')+
+    step(3,!!t,'📄 Testo PDF <i>(facoltativo)</i>',!t?'Per andare a capo come sul foglio':
+      c&&c.fallback?'❌ '+esc(tName||'testo')+': non corrisponde, uso la partitura':
+      c&&(c.missing.length||c.extra.length)?'⚠️ '+esc(tName||'testo')+': alcune differenze':
+      '✅ '+esc(tName||'testo')+(song?': uguale alla partitura':''),'text','text',t&&song?'<button class="btn del" data-act="prev" title="Vedi testo">👁</button>':'');
+  $('steps').innerHTML=h; $('fileList').innerHTML=h;
   $('go').disabled=!song; $('back').style.display='none';
   [...$('src').children].forEach(b=>b.disabled=b.dataset.v==='base'&&!hasAudio);
-  const f=$('fileList'); if(f) f.innerHTML=$('wst').innerHTML;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-del]'); if(!b) return; e.stopPropagation();
@@ -783,7 +820,7 @@ seg('theme','theme',fxReset);
 seg('rep','rep',()=>rebuild(false));
 seg('acc','acc');
 const reCh=()=>{if(song){render();if(document.getElementById('prev').classList.contains('open'))openPrev()}};
-seg('chs','ch',reCh);seg('chs2','ch',reCh);seg('cnm','cn',reCh);
+seg('chs','ch',reCh);seg('pls','pl',reCh);seg('pls2','pl',reCh);seg('chs2','ch',reCh);seg('cnm','cn',reCh);
 $('cfg').onclick=()=>$('panel').classList.toggle('open');
 $('closeP').onclick=()=>$('panel').classList.remove('open');
 $('fs').onclick=toggleFs;
@@ -797,8 +834,8 @@ document.addEventListener('keydown',e=>{
 });
 function syncUI(){
   document.documentElement.style.setProperty('--fs',S.fs+'px');
-  document.body.className=(S.theme?'t-'+S.theme:'')+(document.body.classList.contains('hide')?' hide':'')+(document.body.classList.contains('home')?' home':'');
-  for(const [id,k] of [['mode','mode'],['theme','theme'],['rep','rep'],['acc','acc'],['chs','ch'],['chs2','ch'],['cnm','cn']])
+  document.body.className=(S.theme?'t-'+S.theme:'')+(document.body.classList.contains('hide')?' hide':'')+(document.body.classList.contains('home')?' home':'')+['withch','withpl'].filter(c=>document.body.classList.contains(c)).map(c=>' '+c).join('');
+  for(const [id,k] of [['mode','mode'],['theme','theme'],['rep','rep'],['acc','acc'],['chs','ch'],['chs2','ch'],['cnm','cn'],['pls','pl'],['pls2','pl']])
     [...$(id).children].forEach(b=>b.classList.toggle('sel',b.dataset.v===S[k]));
   ['src','src2'].forEach(id=>[...$(id).children].forEach(b=>b.classList.toggle('sel',b.dataset.v===(useBase()?'base':'midi'))));
   $('fsz').value=S.fs;$('fszV').textContent=S.fs+' px';
